@@ -1,440 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hugo Costa, Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Full-stack web developer in Porto. Statamic, Laravel, Shopify and WordPress sites and online stores, built end to end and tested before they ship."
+    />
+    <meta name="theme-color" content="#ecf0f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2c3e50" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232c3e50'/%3E%3Cpath d='M9 6v20M23 6v20M9 16h14' stroke='%23ecf0f1' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <script>
+      // apply a saved theme before first paint so it doesn't flash
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+    <link
+      rel="preload"
+      href="assets/fonts/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/main.css" />
   </head>
   <body>
-    <button class="theme-toggle-btn" onclick="toggleTheme()">
-      Dark/ Light Mode
-    </button>
-    <nav id="desktop-nav">
-      <div class="logo">Hugo Costa</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about" onclick="closeMenu()">About</a></li>
-          <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="bar">
+      <span class="bar__name">Hugo Costa</span>
+      <div class="bar__end">
+        <button
+          type="button"
+          class="theme"
+          data-theme-toggle
+          data-i18n="theme_to_dark"
+          data-i18n-label="theme_to_dark_label"
+          aria-label="Switch to dark mode"
+        >Dark</button>
+        <div class="lang" role="group" aria-label="Language" data-i18n-label="lang_label">
+          <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <a class="bar__contact" href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <img class="hero__photo" src="assets/photo.jpg" alt="Hugo Costa" width="640" height="640" />
+        <h1 class="hero__name" aria-label="Hugo Costa">
+          <span data-hero-word>Hugo</span>
+          <span data-hero-word>Costa</span>
+        </h1>
+        <p class="hero__role" data-i18n="hero_role">Full-Stack Developer</p>
+        <p class="hero__line" data-i18n="hero_line">I build and maintain websites and online stores end to end, and test them before they reach the client.</p>
+      </section>
+
+      <section class="build" aria-labelledby="build-title">
+        <h2 id="build-title" data-i18n="build_title">What I build</h2>
+        <div class="rows">
+          <article class="row" tabindex="0">
+            <h3 data-i18n="build_1_title">Statamic and Laravel</h3>
+            <p class="row__text" data-i18n="build_1_text">Content-managed sites and web applications, from the front end to the data.</p>
+            <p class="row__stack" data-i18n="build_1_stack">Antlers, Livewire, Alpine.js, Tailwind CSS, PHPUnit</p>
+          </article>
+          <article class="row" tabindex="0">
+            <h3 data-i18n="build_2_title">Shopify themes and apps</h3>
+            <p class="row__text" data-i18n="build_2_text">Themes for more than ten stores, plus apps and integrations in TypeScript.</p>
+            <p class="row__stack" data-i18n="build_2_stack">Liquid, React Router, Prisma, Hono, REST APIs</p>
+          </article>
+          <article class="row" tabindex="0">
+            <h3 data-i18n="build_3_title">WordPress</h3>
+            <p class="row__text" data-i18n="build_3_text">Themes and sites with custom blocks, multilingual setups and performance work.</p>
+            <p class="row__stack" data-i18n="build_3_stack">Custom blocks, WPML, PHP</p>
+          </article>
+          <article class="row" tabindex="0">
+            <h3 data-i18n="build_4_title">QA and integrations</h3>
+            <p class="row__text" data-i18n="build_4_text">Tests written alongside each component, and manual checks on the sites that need them.</p>
+            <p class="row__stack" data-i18n="build_4_stack">PHPUnit, Vitest, Git, GitLab, GitHub, Figma</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="work" aria-labelledby="work-title">
+        <h2 id="work-title" data-i18n="work_title">How I work</h2>
+        <p class="work__intro" data-i18n="work_intro">Small steps, each one checked before the next one starts.</p>
+        <div class="flow" data-flow>
+          <div class="flow__tabs" role="tablist" aria-label="Steps of my workflow" data-i18n-label="work_tabs_label">
+            <button type="button" role="tab" id="step-tab-1" aria-controls="step-panel-1" aria-selected="true"><span class="flow__num" aria-hidden="true">1</span><span class="flow__label" data-i18n="work_1_title">Spec</span></button>
+            <button type="button" role="tab" id="step-tab-2" aria-controls="step-panel-2" aria-selected="false"><span class="flow__num" aria-hidden="true">2</span><span class="flow__label" data-i18n="work_2_title">Tests</span></button>
+            <button type="button" role="tab" id="step-tab-3" aria-controls="step-panel-3" aria-selected="false"><span class="flow__num" aria-hidden="true">3</span><span class="flow__label" data-i18n="work_3_title">Build</span></button>
+            <button type="button" role="tab" id="step-tab-4" aria-controls="step-panel-4" aria-selected="false"><span class="flow__num" aria-hidden="true">4</span><span class="flow__label" data-i18n="work_4_title">Review</span></button>
+          </div>
+          <div class="flow__panels">
+            <div class="flow__panel" role="tabpanel" id="step-panel-1" aria-labelledby="step-tab-1" tabindex="0">
+              <h3 data-i18n="work_1_title">Spec</h3>
+              <p class="flow__summary" data-i18n="work_1_text">Write down what the page or feature has to do, who it is for and how I will know it works.</p>
+              <div class="flow__cols">
+                <div><h4 data-i18n="work_do_label">What I do</h4><p data-i18n="work_1_do">Agree the scope and what finished means before any code exists.</p></div>
+                <div><h4 data-i18n="work_check_label">How I check it</h4><p data-i18n="work_1_check">Go through the brief looking for gaps and edge cases while they are still cheap to fix.</p></div>
+              </div>
+            </div>
+            <div class="flow__panel" role="tabpanel" id="step-panel-2" aria-labelledby="step-tab-2" tabindex="0">
+              <h3 data-i18n="work_2_title">Tests</h3>
+              <p class="flow__summary" data-i18n="work_2_text">Turn the spec into tests before writing the feature: PHPUnit and Vitest for code, a written checklist for what only a browser can show.</p>
+              <div class="flow__cols">
+                <div><h4 data-i18n="work_do_label">What I do</h4><p data-i18n="work_2_do">Write the cases first, one behaviour per test.</p></div>
+                <div><h4 data-i18n="work_check_label">How I check it</h4><p data-i18n="work_2_check">A failing test is a finding to fix, not something to silence.</p></div>
+              </div>
+            </div>
+            <div class="flow__panel" role="tabpanel" id="step-panel-3" aria-labelledby="step-tab-3" tabindex="0">
+              <h3 data-i18n="work_3_title">Build</h3>
+              <p class="flow__summary" data-i18n="work_3_text">Small steps, one behaviour at a time, each one checked against the tests.</p>
+              <div class="flow__cols">
+                <div><h4 data-i18n="work_do_label">What I do</h4><p data-i18n="work_3_do">Build in small steps. I use an AI assistant for first drafts of repetitive code, inside rules set in the project, and keep only what I can explain.</p></div>
+                <div><h4 data-i18n="work_check_label">How I check it</h4><p data-i18n="work_3_check">Every step runs against the tests before the next one starts.</p></div>
+              </div>
+            </div>
+            <div class="flow__panel" role="tabpanel" id="step-panel-4" aria-labelledby="step-tab-4" tabindex="0">
+              <h3 data-i18n="work_4_title">Review</h3>
+              <p class="flow__summary" data-i18n="work_4_text">Read every change, run the whole test suite, then check the real pages on a phone and on a desktop.</p>
+              <div class="flow__cols">
+                <div><h4 data-i18n="work_do_label">What I do</h4><p data-i18n="work_4_do">Read every change before it is committed, and commit and push myself.</p></div>
+                <div><h4 data-i18n="work_check_label">How I check it</h4><p data-i18n="work_4_check">The whole test suite, then the real pages on a phone and on a desktop.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="path" aria-labelledby="path-title">
+        <h2 id="path-title" data-i18n="path_title">Path</h2>
+        <dl class="timeline">
+          <div>
+            <dt data-i18n="path_1_when">2024 – now</dt>
+            <dd data-i18n="path_1_text">Full-Stack Developer at Webcomum in Porto, after starting as a QA intern.</dd>
+          </div>
+          <div>
+            <dt data-i18n="path_2_when">2023 – 2024</dt>
+            <dd data-i18n="path_2_text">Technical Specialist Course in Information Systems Technology and Programming (level 5) at ATEC.</dd>
+          </div>
+          <div>
+            <dt data-i18n="path_3_when">Before</dt>
+            <dd data-i18n="path_3_text">A career in operations and administration, then the move into web development, the work I had wanted to do all along.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contact_title">Contact</h2>
+        <p class="contact__text" data-i18n="contact_text">The easiest way to reach me is email or LinkedIn.</p>
+        <a class="contact__mail" href="mailto:hfgcosta@protonmail.com">hfgcosta@protonmail.com</a>
+        <ul class="contact__links">
+          <li><a href="https://www.linkedin.com/in/hugofgcosta/">LinkedIn</a></li>
+          <li><a href="https://github.com/HugoFGCosta">GitHub</a></li>
+          <li><a href="assets/cv/CV_HugoCosta_PT.pdf" data-i18n="cv_pt">CV in Portuguese</a></li>
+          <li><a href="assets/cv/CV_HugoCosta_EN.pdf" data-i18n="cv_en">CV in English</a></li>
         </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Hugo Costa</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile-pic.png" alt="Hugo Costa profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Hugo Costa</h1>
-        <p class="section__text__p2">Frontend Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/CV_HugoCosta.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://linkedin.com/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>Starter<br />Frontend Development</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>
-                Level 5<br />Technical Specialist Course in Information Systems
-                Technology and Programming <br />
-                at ATEC
-              </p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              I'm a dedicated professional with a great love of technology,
-              particularly the frontend. I'm looking forward to the opportunity
-              to develop and contribute to major projects.
-            </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container" data-aos="fade-right">
-            <h2 class="experience-sub-title">Frontend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original-wordmark.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-plain.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Bootstrap</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Tailwind</h3>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container" data-aos="fade-left">
-            <h2 class="experience-sub-title">Backend Development / Other</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C ++</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C #</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Laravel</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-plain.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PHP</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original-wordmark.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SQL</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Linux</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Windows Server</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container" data-aos="zoom-in">
-            <div class="article-container">
-              <img
-                src="./assets/coreflux1.jpg"
-                alt="Project 1"
-                style="height: 220px"
-                class="project-img"
-              />
-              <img
-                src="./assets/coreflux2.jpg"
-                alt="Project 1"
-                style="height: 220px"
-                class="project-img"
-              />
-              <p>
-                All design rights belong to the company Coreflux, it's just a
-                website made for training
-              </p>
-            </div>
-            <h2 class="experience-sub-title project-title">Coreflux</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/HugoFGCosta/coreflux'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://hugofgcosta.github.io/coreflux/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container" data-aos="zoom-in">
-            <div class="article-container">
-              <img
-                src="./assets/piggame.png"
-                alt="Project 2"
-                style="height: 220px"
-                class="project-img"
-              />
-              <img
-                src="./assets/piggame2.png"
-                alt="Project 2"
-                style="height: 220px"
-                class="project-img"
-              />
-              <p>A game made for fun</p>
-            </div>
-            <h2 class="experience-sub-title project-title">Pig Game</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/HugoFGCosta/Javascript_Projects/tree/main/Pig_Game'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://hugofgcosta.github.io/Javascript_Projects/Pig_Game/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container" data-aos="zoom-in">
-            <div class="article-container">
-              <img
-                src="./assets/noticias.png"
-                alt="Project 3"
-                style="height: 220px"
-                class="project-img"
-              />
-              <img
-                src="./assets/noticias2.png"
-                alt="Project 3"
-                style="height: 220px"
-                class="project-img"
-              />
-              <p>A news website with use of {JSON} Placeholder API</p>
-            </div>
-            <h2 class="experience-sub-title project-title">News</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/NelsonFerreira23/SiteNoticias'"
-              >
-                Github
-              </button>
-              <!--<button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>-->
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p>
-            <a href="mailto:hfgcosta@protonmail.com">hfgcosta@protonmail.com</a>
-          </p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/hugofgcosta/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2024 Hugo Costa. All Rights Reserved.</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>© 2026 Hugo Costa</p>
     </footer>
-    <script src="script.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init();
+
+    <script type="module">
+      import { initLanguage } from "./scripts/i18n.js";
+      import { initTheme } from "./scripts/theme.js";
+      import { initHero } from "./scripts/hero.js";
+      import { initFlow } from "./scripts/flow.js";
+
+      initLanguage();
+      initTheme();
+      initHero(document.querySelector(".hero"));
+      initFlow(document.querySelector("[data-flow]"));
     </script>
   </body>
 </html>
